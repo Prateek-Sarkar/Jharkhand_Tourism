@@ -1,25 +1,26 @@
 import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+
+// Pages
+import LandingPage from './pages/LandingPage';
+import ItineraryPlanner from './pages/ItineraryPlanner';
+import PlacesPage from './pages/PlacesPage';
+import MarketplacePage from './pages/MarketplacePage';
+import FeedbackPage from './pages/FeedbackPage';
+import AdminDashboard from './pages/AdminDashboard';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/itinerary" element={<ItineraryPlanner />} />
+        <Route path="/places" element={<PlacesPage />} />
+        <Route path="/marketplace" element={<MarketplacePage />} />
+        <Route path="/feedback" element={<FeedbackPage />} />
+        <Route path="/admin" element={<AdminDashboard />} />
+      </Routes>
+    </Router>
   );
 }
 
